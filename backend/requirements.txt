@@ -33,7 +33,7 @@ beautifulsoup4==4.12.3
 chardet<6.0.0
 
 # Export
-reportlab==4.2.0
+reportlab==5.0.0
 
 # Environment
 python-dotenv==1.0.1
