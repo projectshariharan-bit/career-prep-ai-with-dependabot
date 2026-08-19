@@ -27,7 +27,7 @@ numpy==1.26.4
 pandas==2.2.0
 
 # Course APIs
-google-api-python-client==2.140.0
+google-api-python-client==2.198.0
 requests==2.32.0
 beautifulsoup4==4.12.3
 chardet<6.0.0
