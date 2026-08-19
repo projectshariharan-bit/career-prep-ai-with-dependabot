@@ -1,0 +1,36 @@
+name: Dependabot Email Notifications
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  notify:
+    if: github.actor == 'dependabot[bot]' || startsWith(github.head_ref, 'dependabot/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Dependabot notification email
+        uses: dawidd6/action-send-mail@v5
+        with:
+          server_address: ${{ secrets.SMTP_HOST }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "[Dependabot] ${{ github.event.pull_request.title }}"
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
+          from: ${{ secrets.SMTP_FROM }}
+          secure: true
+          body: |
+            A Dependabot update was detected for the Career Prep AI project.
+
+            Repository: ${{ github.repository }}
+            Dependency update: ${{ github.event.pull_request.title }}
+            PR: ${{ github.event.pull_request.html_url }}
+
+            This notification does NOT merge or apply the update.
+            Review the Dependabot pull request and merge it only if you approve it.
